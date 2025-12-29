@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUJAN ACADEMY</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background-color: #f4f7f6; color: #333; }
+        
+        /* Header & Navigation */
+        header { background: #1a237e; color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 1000; }
+        .logo { font-size: 24px; font-weight: bold; }
+        .menu-btn { font-size: 30px; cursor: pointer; user-select: none; padding: 0 10px; }
+
+        .dropdown-menu { display: none; position: absolute; right: 20px; top: 65px; background: white; min-width: 220px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border-radius: 8px; overflow: hidden; z-index: 1001; }
+        .dropdown-menu a { color: #333; padding: 15px 20px; text-decoration: none; display: block; border-bottom: 1px solid #eee; cursor: pointer; font-weight: 500; }
+        .dropdown-menu a:hover { background: #1a237e; color: white; }
+
+        .container { max-width: 1000px; margin: auto; padding: 20px; }
+
+        /* Home Page Sections */
+        .welcome-hero { text-align: left; padding: 20px 0; }
+        .welcome-hero h2 { color: #666; margin: 0; font-weight: normal; font-size: 20px; }
+        .welcome-hero h1 { color: #1a237e; margin: 5px 0; font-size: 34px; font-weight: 800; }
+
+        /* Feature Cards */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .card { background: white; border-radius: 15px; padding: 20px; display: flex; align-items: center; border: 1px solid #e0e0e0; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .card-icon { width: 50px; height: 50px; background: #1a237e; border-radius: 12px; display: flex; justify-content: center; align-items: center; margin-right: 15px; color: #fbc02d; font-size: 24px; }
+        .card-content h3 { margin: 0; font-size: 18px; color: #1a237e; }
+
+        /* Facilities Grid (8 Items - ছবির মতো ডিজাইন) */
+        .facilities-title { font-size: 26px; margin: 30px 0 20px; font-weight: bold; }
+        .facilities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .facility-item { background: #fff; padding: 20px; border-radius: 15px; text-align: center; border: 1px solid #eee; box-shadow: 0 4px 10px rgba(0,0,0,0.08); transition: 0.3s; }
+        .facility-item:hover { border: 2px solid #fbc02d; }
+        .icon-box { background: #1a237e; color: #fbc02d; width: 60px; height: 60px; margin: 0 auto 10px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 30px; }
+        .facility-item h4 { margin: 0; font-size: 14px; color: #333; }
+
+        /* Content Sections (Courses, Holidays, Admission) */
+        .content-section { display: none; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-top: 10px; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: center; }
+        th { background: #1a237e; color: white; }
+
+        /* Admission Form */
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #1a237e; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        .fee-display { background-color: #e8f5e9; font-weight: bold; color: #2e7d32; border: 1px solid #a5d6a7 !important; outline: none; }
+        .submit-btn { background: #27ae60; color: white; border: none; padding: 15px; border-radius: 8px; cursor: pointer; width: 100%; font-size: 18px; font-weight: bold; }
+
+        .holiday-list { list-style: none; padding: 0; text-align: left; }
+        .holiday-list li { background: #fff; padding: 15px; border-left: 5px solid #fbc02d; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">SUJAN ACADEMY</div>
+    <div class="menu-btn" id="menuToggle">☰</div>
+    <div class="dropdown-menu" id="navMenu">
+        <a onclick="showPage('home-page')">Home</a>
+        <a onclick="showPage('courses')">Course & Fees</a>
+        <a onclick="showPage('holidays')">Holiday List</a>
+        <a onclick="showPage('admission')">Admission</a>
+    </div>
+</header>
+
+<div class="container">
+    
+    <div id="home-page">
+        <div class="welcome-hero">
+            <h2>Welcome to</h2>
+            <h1>SUJAN ACADEMY</h1>
+        </div>
+
+
+<a href="physical-reporting.html" style="text-decoration: none; color: inherit;">
+   <div class="card">
+      <div class="card-icon">🎓</div>
+      <div class="card-content">
+         <h3>Physical Reporting</h3>
+         <p>Direct counseling and student support.</p>
+      </div>
+   </div>
+</a>
+
+<a href="placement.html" style="text-decoration: none; color: inherit;">
+   <div class="card">
+      <div class="card-icon">💼</div>
+      <div class="card-content">
+         <h3>Placement Cell</h3>
+         <p>Connecting talent with top careers.</p>
+      </div>
+   </div>
+</a>
+
+<a href="library.html" style="text-decoration: none; color: inherit;">
+   <div class="card">
+      <div class="card-icon">📚</div>
+      <div class="card-content">
+         <h3>Library & Resources</h3>
+         <p>Access thousands of books and journals.</p>
+      </div>
+   </div>
+</a>
+
+<a href="admission.html" style="text-decoration: none; color: inherit;">
+   <div class="card">
+      <div class="card-icon">📝</div>
+      <div class="card-content">
+         <h3>Online Admission</h3>
+         <p>Apply online for your favorite courses.</p>
+      </div>
+   </div>
+</a>
+
+<a href="exams.html" style="text-decoration: none; color: inherit;">
+   <div class="card">
+      <div class="card-icon">✍️</div>
+      <div class="card-content">
+         <h3>Examination Cell</h3>
+         <p>Check exam schedules and results.</p>
+      </div>
+   </div>
+</a>
+
+<a href="gallery.html" style="text-decoration: none; color: inherit;">
+   <div class="card">
+      <div class="card-icon">🖼️</div>
+      <div class="card-content">
+         <h3>Student Gallery</h3>
+         <p>Explore life at Sujan Academy.</p>
+      </div>
+   </div>
+</a>
+
+<a href="contact.html" style="text-decoration: none; color: inherit;">
+   <div class="card">
+      <div class="card-icon">📞</div>
+      <div class="card-content">
+         <h3>Contact Support</h3>
+         <p>Get in touch for any queries.</p>
+      </div>
+   </div>
+</a>
+<h2 class="facilities-title">Academy Facilities</h2>
+        <div class="facilities-grid">
+            <div class="facility-item"><div class="icon-box">💻</div><h4>High-Tech Lab</h4></div>
+            <div class="facility-item"><div class="icon-box">📶</div><h4>Free-WiFi</h4></div>
+            <div class="facility-item"><div class="icon-box">📖</div><h4>Library</h4></div>
+            <div class="facility-item"><div class="icon-box">💡</div><h4>Smart Class</h4></div>
+            <div class="facility-item"><div class="icon-box">📚</div><h4>E-Materials</h4></div>
+            <div class="facility-item"><div class="icon-box">🏆</div><h4>Job Support</h4></div>
+            <div class="facility-item"><div class="icon-box">❄️</div><h4>AC Classes</h4></div>
+            <div class="facility-item"><div class="icon-box">👨‍🏫</div><h4>Expert Mentors</h4></div>
+        </div>
+    </div>
+
+    <div id="courses" class="content-section">
+        <h2 style="color: #1a237e;">Course List & Fees</h2>
+        <table>
+            <tr><th>Course Name</th><th>Fees (INR)</th></tr>
+            <tr><td>Web Design</td><td>5,500/-</td></tr>
+            <tr><td>Graphic Design</td><td>4,000/-</td></tr>
+            <tr><td>Python Pro</td><td>6,000/-</td></tr>
+            <tr><td>Digital Marketing</td><td>3,500/-</td></tr>
+            <tr><td>Android App Dev</td><td>12,000/-</td></tr>
+            <tr><td>Full Stack Dev</td><td>25,000/-</td></tr>
+            <tr><td>Video Editing</td><td>4,500/-</td></tr>
+            <tr><td>Tally Prime</td><td>3,000/-</td></tr>
+            <tr><td>Cyber Security</td><td>15,000/-</td></tr>
+            <tr><td>Basic Computer</td><td>1,500/-</td></tr>
+        </table>
+    </div>
+
+    <div id="holidays" class="content-section">
+        <h2 style="color: #1a237e;">Holiday List 2025</h2>
+        <ul class="holiday-list">
+            <li>🌸 Saraswati Puja - February 02</li>
+            <li>🎨 Holi / Dol Jatra - March 14</li>
+            <li>🌙 Eid-ul-Fitr - March 31</li>
+            <li>📅 Bengali New Year - April 15</li>
+            <li>🇮🇳 Independence Day - August 15</li>
+            <li>🔱 Durga Puja - Sept 29 - Oct 02</li>
+            <li>🧨 Diwali / Kali Puja - October 20</li>
+        </ul>
+    </div>
+
+    <div id="admission" class="content-section">
+        <h2 style="color: #27ae60;">Admission Application</h2>
+        <form>
+            <div class="form-group">
+                <label>Full Name:</label>
+                <input type="text" placeholder="Enter full name" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number:</label>
+                <input type="tel" placeholder="Enter phone number" required>
+            </div>
+            <div class="form-group">
+                <label>Select Course:</label>
+                <select id="courseSelect" onchange="updateFee()" required>
+                    <option value="">-- Select Course --</option>
+                    <option value="5500">Web Design</option>
+                    <option value="4000">Graphic Design</option>
+                    <option value="6000">Python Pro</option>
+                    <option value="3500">Digital Marketing</option>
+                    <option value="12000">Android App Dev</option>
+                    <option value="25000">Full Stack Dev</option>
+                    <option value="4500">Video Editing</option>
+                    <option value="3000">Tally Prime</option>
+                    <option value="15000">Cyber Security</option>
+                    <option value="1500">Basic Computer</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Selected Course Fee (INR):</label>
+                <input type="text" id="feeAmount" class="fee-display" placeholder="Select a course to see fee" readonly>
+            </div>
+            <button type="button" class="submit-btn" onclick="alert('Submission Success!')">Submit Now</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    // ডাইনামিক ফি আপডেট ফাংশন
+    function updateFee() {
+        var select = document.getElementById("courseSelect");
+        var feeInput = document.getElementById("feeAmount");
+        var selectedFee = select.value;
+        if(selectedFee) {
+            feeInput.value = selectedFee + " /-";
+        } else {
+            feeInput.value = "";
+        }
+    }
+
+    const menuBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navMenu.style.display = (navMenu.style.display === 'block') ? 'none' : 'block';
+    });
+
+    function showPage(pageId) {
+        document.getElementById('home-page').style.display = 'none';
+        document.getElementById('courses').style.display = 'none';
+        document.getElementById('holidays').style.display = 'none';
+        document.getElementById('admission').style.display = 'none';
+        document.getElementById(pageId).style.display = 'block';
+        navMenu.style.display = 'none';
+    }
+
+    window.onclick = function() { navMenu.style.display = 'none'; }
+</script>
+
+
+<section style="padding: 60px 20px; background-color: #ffffff; margin: 20px 0; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+    <h2 style="color: #1a237e; text-align: center; border-bottom: 3px solid #ffcc00; display: inline-block; padding-bottom: 8px; margin-bottom: 25px; font-family: 'Segoe UI', sans-serif;">About SUJAN ACADEMY</h2>
+    <div style="max-width: 950px; margin: 0 auto; line-height: 1.8; color: #444; text-align: center; font-size: 17px; font-family: 'Segoe UI', sans-serif;">
+        <p style="margin-bottom: 20px;">
+            <strong>SUJAN ACADEMY</strong> is a premier educational institution dedicated to providing high-quality technical and vocational training. For years, we have been committed to empowering students with the skills needed to excel in the rapidly evolving world of technology and professional services.
+        </p>
+        <p style="margin-bottom: 20px;">
+            Our academy offers a wide range of specialized courses, including <strong>Tally Prime, Web Designing, Python Programming, Cyber Security, and Digital Marketing</strong>. We believe in a "Hands-on Learning" approach, ensuring that every student gets 100% practical lab experience under the guidance of industry experts.
+        </p>
+        <p>
+            At Sujan Academy, our mission is to bridge the gap between academic education and industry requirements. With state-of-the-art infrastructure and a dedicated placement cell, we have successfully helped hundreds of students kickstart their professional careers in top-tier companies. Join us to transform your passion into a profession.
+        </p>
+    </div>
+</section>
+
+<section id="contact" style="padding: 50px 20px; background-color: #1a237e; color: white; border-radius: 12px; text-align: center; font-family: 'Segoe UI', sans-serif;">
+    <h2 style="border-bottom: 3px solid #ffcc00; display: inline-block; padding-bottom: 8px; margin-bottom: 35px;">Contact Us</h2>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 30px; max-width: 1100px; margin: 0 auto;">
+        
+        <div style="flex: 1; min-width: 280px;">
+            <div style="font-size: 30px; margin-bottom: 15px;">📍</div>
+            <h4 style="margin: 0; color: #ffcc00; text-transform: uppercase; letter-spacing: 1px;">Office Address</h4>
+            <p style="margin-top: 15px; color: #e0e0e0;">Your Academy Building Name,<br>Street Address, City, Dist - Pin Code<br>West Bengal, India</p>
+        </div>
+
+        <div style="flex: 1; min-width: 280px;">
+            <div style="font-size: 30px; margin-bottom: 15px;">📞</div>
+            <h4 style="margin: 0; color: #ffcc00; text-transform: uppercase; letter-spacing: 1px;">Phone Number</h4>
+            <p style="margin-top: 15px; color: #e0e0e0;">+91 xxxxxxxxxx<br>+91 yyyyyyyyyy</p>
+        </div>
+
+        <div style="flex: 1; min-width: 280px;">
+            <div style="font-size: 30px; margin-bottom: 15px;">📧</div>
+            <h4 style="margin: 0; color: #ffcc00; text-transform: uppercase; letter-spacing: 1px;">Email Support</h4>
+            <p style="margin-top: 15px; color: #e0e0e0;">info@sujanacademy.com<br>admission@sujanacademy.com</p>
+        </div>
+
+    </div>
+    
+    <div style="margin-top: 45px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.1);">
+        <p style="margin-bottom: 20px; font-size: 18px; color: #ffcc00;">Connect With Us</p>
+        <a href="#" style="color: white; text-decoration: none; margin: 0 15px; border: 1px solid #ffcc00; padding: 8px 20px; border-radius: 5px; transition: 0.3s;">Facebook</a> 
+        <a href="#" style="color: white; text-decoration: none; margin: 0 15px; border: 1px solid #ffcc00; padding: 8px 20px; border-radius: 5px; transition: 0.3s;">WhatsApp</a> 
+        <a href="#" style="color: white; text-decoration: none; margin: 0 15px; border: 1px solid #ffcc00; padding: 8px 20px; border-radius: 5px; transition: 0.3s;">YouTube</a>
+    </div>
+</section>
+
+<footer style="text-align: center; padding: 30px; color: #666; font-size: 14px; background-color: #f8f9fa; border-top: 1px solid #eee; font-family: sans-serif;">
+    <p>© 2025 SUJAN ACADEMY. All rights reserved.</p>
+</footer>
+
+
+
+</body>
+</html>
